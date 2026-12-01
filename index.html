@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#08111f">
+    <title>Pos Cek Plat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #08111f;
+            --panel: #101c2d;
+            --panel-light: #15243a;
+            --line: rgba(173, 194, 220, 0.14);
+            --text: #f4f7fb;
+            --muted: #9baabd;
+            --cyan: #5de4d6;
+            --cyan-dark: #168f87;
+            --danger: #ff8276;
+            --danger-bg: rgba(255, 130, 118, 0.1);
+            --success: #65dda8;
+            --success-bg: rgba(101, 221, 168, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: "DM Sans", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 10% 10%, rgba(93, 228, 214, 0.08), transparent 24rem),
+                linear-gradient(145deg, #07101c 0%, #0b1625 55%, #08111f 100%);
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .shell {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            height: 82px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(93, 228, 214, 0.35);
+            border-radius: 12px;
+            color: var(--cyan);
+            background: rgba(93, 228, 214, 0.08);
+        }
+
+        .brand-mark svg {
+            width: 23px;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+            letter-spacing: -0.3px;
+        }
+
+        .brand span {
+            display: block;
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .btn-secondary {
+            min-height: 44px;
+            padding: 0 16px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.03);
+            transition: 180ms ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(93, 228, 214, 0.42);
+            background: rgba(93, 228, 214, 0.07);
+        }
+
+        main {
+            min-height: calc(100vh - 82px);
+            display: grid;
+            place-items: center;
+            padding: 44px 0;
+        }
+
+        .checker {
+            width: min(680px, 100%);
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: var(--cyan);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .checker h2 {
+            margin: 0 0 10px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(32px, 7vw, 52px);
+            line-height: 1.05;
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            max-width: 530px;
+            margin: 0 0 28px;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .search-card {
+            padding: 12px;
+            display: flex;
+            gap: 10px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: rgba(16, 28, 45, 0.92);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+        }
+
+        #plat,
+        #platBaru {
+            width: 100%;
+            border: 0;
+            outline: 0;
+            color: var(--text);
+            background: transparent;
+        }
+
+        #plat {
+            min-height: 58px;
+            padding: 0 16px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        #plat::placeholder,
+        #platBaru::placeholder {
+            color: #6f8197;
+            text-transform: none;
+        }
+
+        .btn-primary {
+            flex: 0 0 auto;
+            min-width: 112px;
+            min-height: 58px;
+            border: 0;
+            border-radius: 11px;
+            font-weight: 700;
+            color: #07131a;
+            background: var(--cyan);
+            transition: 180ms ease;
+        }
+
+        .btn-primary:hover {
+            background: #81eddf;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        #hasil {
+            min-height: 138px;
+            margin-top: 18px;
+            display: none;
+            align-items: center;
+            gap: 18px;
+            padding: 22px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
+
+        #hasil.tampil {
+            display: flex;
+        }
+
+        #hasil.ya {
+            border-color: rgba(101, 221, 168, 0.28);
+            background: var(--success-bg);
+        }
+
+        #hasil.tidak {
+            border-color: rgba(255, 130, 118, 0.28);
+            background: var(--danger-bg);
+        }
+
+        .tanda {
+            flex: 0 0 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .ya .tanda {
+            color: var(--success);
+            background: rgba(101, 221, 168, 0.14);
+        }
+
+        .tidak .tanda {
+            color: var(--danger);
+            background: rgba(255, 130, 118, 0.14);
+        }
+
+        .judul-hasil {
+            margin: 0 0 4px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+        }
+
+        .rincian {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        dialog {
+            width: min(520px, calc(100% - 32px));
+            max-height: calc(100vh - 32px);
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            color: var(--text);
+            background: #101c2d;
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.55);
+        }
+
+        dialog::backdrop {
+            background: rgba(3, 8, 15, 0.78);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-head {
+            padding: 20px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .modal-head h3,
+        .daftar-judul {
+            margin: 0;
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        .close-icon {
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            color: var(--muted);
+            background: transparent;
+        }
+
+        .modal-body {
+            padding: 22px;
+        }
+
+        .add-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        #platBaru {
+            min-height: 48px;
+            padding: 0 14px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        #platBaru:focus {
+            border-color: rgba(93, 228, 214, 0.55);
+        }
+
+        #btnSimpan {
+            min-width: 92px;
+            min-height: 48px;
+        }
+
+        #pesan {
+            min-height: 20px;
+            margin: 4px 0 14px;
+            color: var(--cyan);
+            font-size: 13px;
+        }
+
+        .daftar-judul {
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        #daftar {
+            max-height: 280px;
+            margin: 0;
+            padding: 0;
+            overflow-y: auto;
+            list-style: none;
+        }
+
+        #daftar li {
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 4px 8px 12px;
+            border-bottom: 1px solid var(--line);
+            font-family: "Space Grotesk", sans-serif;
+            letter-spacing: 2px;
+        }
+
+        #daftar li:last-child {
+            border-bottom: 0;
+        }
+
+        #daftar li.kosong {
+            color: var(--muted);
+            font-family: "DM Sans", sans-serif;
+            letter-spacing: 0;
+        }
+
+        .hapus {
+            border: 0;
+            border-radius: 8px;
+            padding: 8px 10px;
+            color: var(--danger);
+            background: transparent;
+            font-family: "DM Sans", sans-serif;
+            font-size: 12px;
+        }
+
+        .hapus:hover {
+            background: var(--danger-bg);
+        }
+
+        @media (max-width: 600px) {
+            .shell {
+                width: min(100% - 24px, 1120px);
+            }
+
+            .topbar {
+                height: 72px;
+            }
+
+            .brand span {
+                display: none;
+            }
+
+            .brand h1 {
+                font-size: 16px;
+            }
+
+            .brand-mark {
+                width: 38px;
+                height: 38px;
+            }
+
+            .btn-secondary {
+                width: 42px;
+                padding: 0;
+                overflow: hidden;
+                color: transparent;
+            }
+
+            .btn-secondary::before {
+                content: "+";
+                display: grid;
+                place-items: center;
+                color: var(--cyan);
+                font-size: 21px;
+            }
+
+            main {
+                min-height: calc(100vh - 72px);
+                place-items: start center;
+                padding-top: 48px;
+            }
+
+            .checker h2 {
+                letter-spacing: -1px;
+            }
+
+            .search-card {
+                flex-direction: column;
+            }
+
+            #plat {
+                min-height: 52px;
+            }
+
+            .btn-primary {
+                width: 100%;
+                min-height: 52px;
+            }
+
+            #hasil.tampil {
+                align-items: flex-start;
+            }
+
+            .tanda {
+                flex-basis: 44px;
+                height: 44px;
+            }
+
+            .add-row {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="shell topbar-inner">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M4 15.5h16M6.5 15.5l1.2-5.2A2.5 2.5 0 0 1 10.1 8h3.8a2.5 2.5 0 0 1 2.4 2.3l1.2 5.2"/>
+                        <path d="M7 15.5v3M17 15.5v3M8 12h8"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Pos Cek Plat</h1>
+                    <span>Gerbang Kendaraan</span>
+                </div>
+            </div>
+            <button class="btn-secondary" id="btnTambah" type="button">+ Tambah plat baru</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="shell checker" aria-labelledby="judul-utama">
+            <p class="eyebrow">Pemeriksaan kendaraan</p>
+            <h2 id="judul-utama">Cek nomor plat</h2>
+            <p class="subtitle">Masukkan nomor kendaraan untuk memastikan apakah plat terdaftar sebagai kendaraan prioritas.</p>
+
+            <div class="search-card">
+                <label for="plat" hidden>Nomor plat kendaraan</label>
+                <input id="plat" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 1234" aria-describedby="hasil">
+                <button class="btn-primary" id="btnCek" type="button">Periksa</button>
+            </div>
+
+            <div id="hasil" role="status" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <dialog id="modal" aria-labelledby="judul-modal">
+        <div class="modal-head">
+            <h3 id="judul-modal">Kelola plat terdaftar</h3>
+            <button class="close-icon" id="btnTutup" type="button" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="add-row">
+                <label for="platBaru" hidden>Nomor plat baru</label>
+                <input id="platBaru" type="text" inputmode="numeric" autocomplete="off" placeholder="Masukkan nomor plat">
+                <button class="btn-primary" id="btnSimpan" type="button">Simpan</button>
+            </div>
+            <p id="pesan" aria-live="polite"></p>
+            <p class="daftar-judul" id="jumlah"></p>
+            <ul id="daftar"></ul>
+        </div>
+    </dialog>
+
+    <script>
+        const DEFAULT = ["1111", "2222"];
+        const KEY = "platAtasan";
+
+        const norm = s => (String(s).match(/\d+/) || [""])[0];
+
+        function muat() {
+            try {
+                const d = JSON.parse(localStorage.getItem(KEY));
+                if (Array.isArray(d)) return d.map(norm).filter(Boolean);
+            } catch (e) {}
+            return DEFAULT.slice();
+        }
+
+        function simpan(arr) {
+            try {
+                localStorage.setItem(KEY, JSON.stringify(arr));
+            } catch (e) {}
+        }
+
+        let daftarPlat = muat();
+
+        const plat = document.getElementById("plat");
+        const hasil = document.getElementById("hasil");
+
+        function cek() {
+            const v = norm(plat.value);
+            if (!v) {
+                plat.focus();
+                return;
+            }
+
+            const ada = daftarPlat.some(p => norm(p) === v);
+            hasil.className = "tampil " + (ada ? "ya" : "tidak");
+            hasil.innerHTML = ada
+                ? '<div class="tanda" aria-hidden="true">&#10003;</div><div><p class="judul-hasil">Mobil prioritas</p><p class="rincian">Nomor ' + v + ' terdaftar. Kendaraan dapat langsung masuk.</p></div>'
+                : '<div class="tanda" aria-hidden="true">!</div><div><p class="judul-hasil">Belum terdaftar</p><p class="rincian">Nomor ' + v + ' tidak ada dalam daftar. Periksa kendaraan seperti biasa.</p></div>';
+        }
+
+        document.getElementById("btnCek").addEventListener("click", cek);
+        plat.addEventListener("keydown", e => {
+            if (e.key === "Enter") cek();
+        });
+        plat.addEventListener("input", () => {
+            hasil.className = "";
+        });
+
+        const modal = document.getElementById("modal");
+        const platBaru = document.getElementById("platBaru");
+        const daftar = document.getElementById("daftar");
+        const pesan = document.getElementById("pesan");
+
+        function render() {
+            daftar.innerHTML = "";
+            document.getElementById("jumlah").textContent = daftarPlat.length
+                ? "Plat tersimpan (" + daftarPlat.length + ")"
+                : "Plat tersimpan";
+
+            if (!daftarPlat.length) {
+                const k = document.createElement("li");
+                k.className = "kosong";
+                k.textContent = "Belum ada plat. Tambahkan nomor pertama.";
+                daftar.appendChild(k);
+                return;
+            }
+
+            daftarPlat.forEach((p, i) => {
+                const li = document.createElement("li");
+                const t = document.createElement("span");
+                t.textContent = p;
+
+                const x = document.createElement("button");
+                x.className = "hapus";
+                x.type = "button";
+                x.textContent = "Hapus";
+                x.addEventListener("click", () => {
+                    if (!confirm("Hapus nomor " + p + " dari daftar?")) return;
+                    daftarPlat.splice(i, 1);
+                    simpan(daftarPlat);
+                    pesan.textContent = "";
+                    render();
+                });
+
+                li.append(t, x);
+                daftar.appendChild(li);
+            });
+        }
+
+        function tambah() {
+            const v = norm(platBaru.value);
+            if (!v) {
+                pesan.textContent = "Isi dengan angka nomor plat.";
+                platBaru.focus();
+                return;
+            }
+
+            if (daftarPlat.some(p => norm(p) === v)) {
+                pesan.textContent = "Nomor " + v + " sudah ada di daftar.";
+            } else {
+                daftarPlat.push(v);
+                simpan(daftarPlat);
+                pesan.textContent = "Nomor " + v + " ditambahkan.";
+            }
+
+            platBaru.value = "";
+            platBaru.focus();
+            render();
+        }
+
+        document.getElementById("btnTambah").addEventListener("click", () => {
+            pesan.textContent = "";
+            render();
+            modal.showModal();
+            platBaru.focus();
+        });
+
+        document.getElementById("btnTutup").addEventListener("click", () => {
+            modal.close();
+            plat.focus();
+        });
+
+        document.getElementById("btnSimpan").addEventListener("click", tambah);
+        platBaru.addEventListener("keydown", e => {
+            if (e.key === "Enter") tambah();
+        });
+
+        modal.addEventListener("click", e => {
+            if (e.target === modal) modal.close();
+        });
+    </script>
+</body>
+</html>
