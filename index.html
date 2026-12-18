@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#08111f">
     <title>Pos Cek Plat</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --navy: #08111f;
@@ -17,35 +14,29 @@
             --text: #f4f7fb;
             --muted: #9baabd;
             --cyan: #5de4d6;
-            --cyan-dark: #168f87;
             --danger: #ff8276;
             --danger-bg: rgba(255, 130, 118, 0.1);
             --success: #65dda8;
             --success-bg: rgba(101, 221, 168, 0.1);
+            --warning: #f4c96b;
+            --warning-bg: rgba(244, 201, 107, 0.1);
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
 
         body {
             min-height: 100vh;
             margin: 0;
-            font-family: "DM Sans", sans-serif;
             color: var(--text);
+            font-family: Arial, sans-serif;
             background:
                 radial-gradient(circle at 10% 10%, rgba(93, 228, 214, 0.08), transparent 24rem),
                 linear-gradient(145deg, #07101c 0%, #0b1625 55%, #08111f 100%);
         }
 
-        button,
-        input {
-            font: inherit;
-        }
-
-        button {
-            cursor: pointer;
-        }
+        button, input, select { font: inherit; }
+        button { cursor: pointer; }
 
         .shell {
             width: min(1120px, calc(100% - 32px));
@@ -53,7 +44,7 @@
         }
 
         .topbar {
-            height: 82px;
+            min-height: 82px;
             display: flex;
             align-items: center;
             border-bottom: 1px solid var(--line);
@@ -63,13 +54,10 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 16px;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        .brand { display: flex; align-items: center; gap: 12px; }
 
         .brand-mark {
             width: 42px;
@@ -82,38 +70,39 @@
             background: rgba(93, 228, 214, 0.08);
         }
 
-        .brand-mark svg {
-            width: 23px;
-        }
+        .brand-mark svg { width: 23px; }
+        .brand h1 { margin: 0; font-size: 19px; }
+        .brand span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
 
-        .brand h1 {
-            margin: 0;
-            font-family: "Space Grotesk", sans-serif;
-            font-size: 19px;
-            letter-spacing: -0.3px;
-        }
+        .header-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 
-        .brand span {
-            display: block;
-            margin-top: 2px;
-            color: var(--muted);
-            font-size: 12px;
+        .btn-secondary, .btn-primary, .btn-danger, .btn-small {
+            border: 0;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: 180ms ease;
         }
 
         .btn-secondary {
             min-height: 44px;
-            padding: 0 16px;
+            padding: 0 14px;
             border: 1px solid var(--line);
-            border-radius: 10px;
             color: var(--text);
             background: rgba(255, 255, 255, 0.03);
-            transition: 180ms ease;
         }
 
-        .btn-secondary:hover {
-            border-color: rgba(93, 228, 214, 0.42);
-            background: rgba(93, 228, 214, 0.07);
+        .btn-secondary:hover { border-color: rgba(93, 228, 214, 0.42); background: rgba(93, 228, 214, 0.07); }
+
+        .btn-primary {
+            min-height: 48px;
+            padding: 0 18px;
+            color: #07131a;
+            background: var(--cyan);
         }
+
+        .btn-primary:hover { background: #81eddf; transform: translateY(-1px); }
+        .btn-danger { color: var(--danger); background: var(--danger-bg); }
+        .btn-small { min-height: 34px; padding: 0 10px; font-size: 12px; }
 
         main {
             min-height: calc(100vh - 82px);
@@ -122,33 +111,10 @@
             padding: 44px 0;
         }
 
-        .checker {
-            width: min(680px, 100%);
-        }
-
-        .eyebrow {
-            margin: 0 0 10px;
-            color: var(--cyan);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .checker h2 {
-            margin: 0 0 10px;
-            font-family: "Space Grotesk", sans-serif;
-            font-size: clamp(32px, 7vw, 52px);
-            line-height: 1.05;
-            letter-spacing: -2px;
-        }
-
-        .subtitle {
-            max-width: 530px;
-            margin: 0 0 28px;
-            color: var(--muted);
-            line-height: 1.65;
-        }
+        .checker { width: min(680px, 100%); }
+        .eyebrow { margin: 0 0 10px; color: var(--cyan); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .checker h2 { margin: 0 0 10px; font-size: clamp(32px, 7vw, 52px); line-height: 1.05; letter-spacing: -2px; }
+        .subtitle { max-width: 560px; margin: 0 0 28px; color: var(--muted); line-height: 1.65; }
 
         .search-card {
             padding: 12px;
@@ -160,76 +126,50 @@
             box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
         }
 
-        #plat,
-        #platBaru {
-            width: 100%;
-            border: 0;
-            outline: 0;
+        input, select {
             color: var(--text);
-            background: transparent;
+            color-scheme: dark;
+            border: 1px solid var(--line);
+            outline: 0;
+            background: rgba(255, 255, 255, 0.03);
         }
 
+        option {
+            color: var(--text);
+            background: #101c2d;
+        }
+
+        input:focus, select:focus { border-color: rgba(93, 228, 214, 0.55); }
+
         #plat {
+            width: 100%;
             min-height: 58px;
             padding: 0 16px;
-            font-family: "Space Grotesk", sans-serif;
+            border: 0;
+            background: transparent;
             font-size: 21px;
             font-weight: 700;
             letter-spacing: 3px;
             text-transform: uppercase;
         }
 
-        #plat::placeholder,
-        #platBaru::placeholder {
-            color: #6f8197;
-            text-transform: none;
-        }
-
-        .btn-primary {
-            flex: 0 0 auto;
-            min-width: 112px;
-            min-height: 58px;
-            border: 0;
-            border-radius: 11px;
-            font-weight: 700;
-            color: #07131a;
-            background: var(--cyan);
-            transition: 180ms ease;
-        }
-
-        .btn-primary:hover {
-            background: #81eddf;
-            transform: translateY(-1px);
-        }
-
-        .btn-primary:active {
-            transform: translateY(0);
-        }
+        #plat::placeholder { color: #6f8197; text-transform: none; }
+        #btnCek { flex: 0 0 auto; min-width: 112px; min-height: 58px; }
 
         #hasil {
-            min-height: 138px;
-            margin-top: 18px;
             display: none;
-            align-items: center;
-            gap: 18px;
+            margin-top: 18px;
             padding: 22px;
             border: 1px solid var(--line);
             border-radius: 14px;
         }
 
-        #hasil.tampil {
-            display: flex;
-        }
+        #hasil.tampil { display: block; }
+        #hasil.ya { border-color: rgba(101, 221, 168, 0.28); background: var(--success-bg); }
+        #hasil.tidak { border-color: rgba(255, 130, 118, 0.28); background: var(--danger-bg); }
+        #hasil.peringatan { border-color: rgba(244, 201, 107, 0.28); background: var(--warning-bg); }
 
-        #hasil.ya {
-            border-color: rgba(101, 221, 168, 0.28);
-            background: var(--success-bg);
-        }
-
-        #hasil.tidak {
-            border-color: rgba(255, 130, 118, 0.28);
-            background: var(--danger-bg);
-        }
+        .hasil-utama { display: flex; align-items: center; gap: 18px; }
 
         .tanda {
             flex: 0 0 52px;
@@ -241,30 +181,15 @@
             font-weight: 700;
         }
 
-        .ya .tanda {
-            color: var(--success);
-            background: rgba(101, 221, 168, 0.14);
-        }
-
-        .tidak .tanda {
-            color: var(--danger);
-            background: rgba(255, 130, 118, 0.14);
-        }
-
-        .judul-hasil {
-            margin: 0 0 4px;
-            font-family: "Space Grotesk", sans-serif;
-            font-size: 20px;
-        }
-
-        .rincian {
-            margin: 0;
-            color: var(--muted);
-            line-height: 1.5;
-        }
+        .ya .tanda { color: var(--success); background: rgba(101, 221, 168, 0.14); }
+        .tidak .tanda { color: var(--danger); background: rgba(255, 130, 118, 0.14); }
+        .peringatan .tanda { color: var(--warning); background: rgba(244, 201, 107, 0.14); }
+        .judul-hasil { margin: 0 0 4px; font-size: 20px; }
+        .rincian { margin: 0; color: var(--muted); line-height: 1.5; }
+        #aksi { margin-top: 16px; }
 
         dialog {
-            width: min(520px, calc(100% - 32px));
+            width: min(760px, calc(100% - 32px));
             max-height: calc(100vh - 32px);
             padding: 0;
             border: 1px solid var(--line);
@@ -274,10 +199,7 @@
             box-shadow: 0 30px 100px rgba(0, 0, 0, 0.55);
         }
 
-        dialog::backdrop {
-            background: rgba(3, 8, 15, 0.78);
-            backdrop-filter: blur(5px);
-        }
+        dialog::backdrop { background: rgba(3, 8, 15, 0.78); backdrop-filter: blur(5px); }
 
         .modal-head {
             padding: 20px 22px;
@@ -287,259 +209,147 @@
             border-bottom: 1px solid var(--line);
         }
 
-        .modal-head h3,
-        .daftar-judul {
-            margin: 0;
-            font-family: "Space Grotesk", sans-serif;
+        .modal-head h3 { margin: 0; }
+        .close-icon { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: transparent; }
+        .modal-body { padding: 22px; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
         }
 
-        .close-icon {
-            width: 38px;
-            height: 38px;
+        label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
+        label input, label select { width: 100%; min-height: 46px; padding: 0 12px; border-radius: 9px; }
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px;
+            resize: vertical;
             border: 1px solid var(--line);
             border-radius: 9px;
-            color: var(--muted);
-            background: transparent;
-        }
-
-        .modal-body {
-            padding: 22px;
-        }
-
-        .add-row {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-
-        #platBaru {
-            min-height: 48px;
-            padding: 0 14px;
-            border: 1px solid var(--line);
-            border-radius: 9px;
+            outline: 0;
+            color: var(--text);
+            color-scheme: dark;
             background: rgba(255, 255, 255, 0.03);
         }
-
-        #platBaru:focus {
-            border-color: rgba(93, 228, 214, 0.55);
-        }
-
-        #btnSimpan {
-            min-width: 92px;
-            min-height: 48px;
-        }
-
-        #pesan {
-            min-height: 20px;
-            margin: 4px 0 14px;
-            color: var(--cyan);
-            font-size: 13px;
-        }
-
-        .daftar-judul {
-            margin-bottom: 8px;
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        #daftar {
-            max-height: 280px;
+        textarea:focus { border-color: rgba(93, 228, 214, 0.55); }
+        .bulk-hint { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+        .full { grid-column: 1 / -1; }
+        .group-combo { position: relative; }
+        .group-suggestions {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            z-index: 5;
+            max-height: 180px;
             margin: 0;
-            padding: 0;
+            padding: 6px;
             overflow-y: auto;
+            display: none;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #101c2d;
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35);
             list-style: none;
         }
-
-        #daftar li {
-            min-height: 54px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 8px 4px 8px 12px;
-            border-bottom: 1px solid var(--line);
-            font-family: "Space Grotesk", sans-serif;
-            letter-spacing: 2px;
-        }
-
-        #daftar li:last-child {
-            border-bottom: 0;
-        }
-
-        #daftar li.kosong {
-            color: var(--muted);
-            font-family: "DM Sans", sans-serif;
-            letter-spacing: 0;
-        }
-
-        .hapus {
-            border: 0;
-            border-radius: 8px;
+        .group-suggestions.tampil { display: block; }
+        .group-suggestions button {
+            width: 100%;
+            min-height: 42px;
             padding: 8px 10px;
-            color: var(--danger);
+            border: 0;
+            border-radius: 7px;
+            text-align: left;
+            color: var(--text);
             background: transparent;
-            font-family: "DM Sans", sans-serif;
-            font-size: 12px;
+        }
+        .group-suggestions button:hover,
+        .group-suggestions button:focus {
+            background: rgba(93, 228, 214, 0.1);
+            outline: 0;
+        }
+        .form-actions { display: flex; gap: 8px; margin-top: 14px; }
+        #pesan { min-height: 20px; margin: 10px 0; color: var(--cyan); font-size: 13px; }
+        .section-title { margin: 22px 0 8px; color: var(--muted); font-size: 13px; }
+
+        #daftar { max-height: 300px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+        #daftar li { padding: 12px 4px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+        #daftar li:last-child { border-bottom: 0; }
+        .vehicle-info { min-width: 0; }
+        .vehicle-info strong { display: block; letter-spacing: 1px; }
+        .vehicle-info span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.35; }
+        .vehicle-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+        .kosong { color: var(--muted); }
+
+        .report-controls {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
         }
 
-        .hapus:hover {
-            background: var(--danger-bg);
+        .report-controls label input, .report-controls label select { min-height: 44px; }
+        .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+        table { width: 100%; border-collapse: collapse; min-width: 760px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13px; }
+        th { color: var(--muted); background: rgba(255,255,255,0.03); }
+        tr:last-child td { border-bottom: 0; }
+        .status-pill { display: inline-block; padding: 5px 8px; border-radius: 999px; color: var(--cyan); background: rgba(93,228,214,0.09); }
+        .report-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
+
+        #toast {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            max-width: 360px;
+            padding: 12px 16px;
+            display: none;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            color: var(--text);
+            background: #17263a;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+            z-index: 10;
         }
 
-        @media (max-width: 600px) {
-            .shell {
-                width: min(100% - 24px, 1120px);
-            }
+        #toast.tampil { display: block; }
 
-            .topbar {
-                height: 72px;
-            }
-
-            .brand span {
-                display: none;
-            }
-
-            .brand h1 {
-                font-size: 16px;
-            }
-
-            .brand-mark {
-                width: 38px;
-                height: 38px;
-            }
-
-            .btn-secondary {
-                width: 42px;
-                height: 42px;
-                padding: 0;
-                overflow: hidden;
-                color: transparent;
-            }
-
-            .btn-secondary::before {
-                content: "+";
-                display: grid;
-                place-items: center;
-                color: var(--cyan);
-                font-size: 21px;
-            }
-
-            main {
-                min-height: calc(100vh - 72px);
-                place-items: start center;
-                padding: 28px 0 max(24px, env(safe-area-inset-bottom));
-            }
-
-            .eyebrow {
-                margin-bottom: 8px;
-                font-size: 11px;
-            }
-
-            .checker h2 {
-                margin-bottom: 8px;
-                font-size: clamp(29px, 10vw, 38px);
-                letter-spacing: -1px;
-            }
-
-            .subtitle {
-                margin-bottom: 20px;
-                font-size: 14px;
-                line-height: 1.55;
-            }
-
-            .search-card {
-                flex-direction: column;
-                padding: 8px;
-                border-radius: 13px;
-            }
-
-            #plat {
-                min-height: 52px;
-                padding: 0 12px;
-                font-size: 18px;
-                letter-spacing: 2px;
-            }
-
-            .btn-primary {
-                width: 100%;
-                min-height: 52px;
-            }
-
-            #hasil.tampil {
-                align-items: flex-start;
-                gap: 12px;
-                min-height: 0;
-                padding: 16px;
-            }
-
-            .tanda {
-                flex-basis: 44px;
-                height: 44px;
-            }
-
-            .judul-hasil {
-                font-size: 17px;
-            }
-
-            .rincian {
-                font-size: 13px;
-            }
-
-            dialog {
-                width: calc(100% - 24px);
-                max-height: calc(100dvh - 24px);
-                margin: auto 12px;
-                border-radius: 14px;
-            }
-
-            .modal-head {
-                padding: 16px;
-            }
-
-            .modal-head h3 {
-                font-size: 17px;
-            }
-
-            .modal-body {
-                padding: 16px;
-            }
-
-            .add-row {
-                flex-direction: column;
-            }
-
-            #platBaru,
-            #btnSimpan {
-                min-height: 50px;
-            }
-
-            #daftar {
-                max-height: min(280px, calc(100dvh - 310px));
-            }
+        @media (max-width: 760px) {
+            .shell { width: min(100% - 24px, 1120px); }
+            .topbar { padding: 12px 0; }
+            .topbar-inner { align-items: stretch; flex-direction: column; }
+            .brand span { display: none; }
+            .header-actions { width: 100%; max-width: none; }
+            .header-actions .btn-secondary { flex: 1; }
+            .header-actions .btn-secondary { min-height: 40px; padding: 0 10px; font-size: 12px; }
+            main { min-height: calc(100vh - 82px); place-items: start center; padding: 28px 0; }
+            .checker h2 { font-size: 36px; letter-spacing: -1px; }
+            .subtitle { font-size: 14px; }
+            .search-card { flex-direction: column; padding: 8px; }
+            #plat { min-height: 52px; }
+            #btnCek { width: 100%; min-height: 52px; }
+            .hasil-utama { align-items: flex-start; gap: 12px; }
+            .tanda { flex-basis: 44px; height: 44px; }
+            .form-grid, .report-controls { grid-template-columns: 1fr; }
+            .full { grid-column: auto; }
+            dialog { width: calc(100% - 24px); max-height: calc(100dvh - 24px); }
+            .modal-body { padding: 16px; }
+            #daftar li { align-items: flex-start; flex-direction: column; }
+            .vehicle-actions { width: 100%; }
         }
 
-        @media (max-width: 360px) {
-            .brand h1 {
-                font-size: 15px;
-            }
-
-            .checker h2 {
-                font-size: 28px;
-            }
-
-            .subtitle {
-                font-size: 13px;
-            }
-
-            #plat {
-                font-size: 16px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                scroll-behavior: auto !important;
-                transition: none !important;
-            }
+        @media print {
+            body { background: white; color: #111; }
+            .topbar, .checker, #toast, .report-actions { display: none !important; }
+            dialog { display: block !important; position: static; width: 100%; max-height: none; border: 0; box-shadow: none; background: white; color: #111; }
+            .modal-head, .modal-body { padding: 0; }
+            .modal-head .close-icon, .report-controls { display: none !important; }
+            .table-wrap { border: 1px solid #bbb; overflow: visible; }
+            table { min-width: 0; }
+            th, td { border-color: #bbb; }
+            th { background: #eee; color: #111; }
         }
     </style>
 </head>
@@ -553,12 +363,12 @@
                         <path d="M7 15.5v3M17 15.5v3M8 12h8"/>
                     </svg>
                 </div>
-                <div>
-                    <h1>Pos Cek Plat</h1>
-                    <span>Gerbang Kendaraan</span>
-                </div>
+                <div><h1>Pos Cek Plat</h1><span>Gerbang Kendaraan</span></div>
             </div>
-            <button class="btn-secondary" id="btnTambah" type="button">+ Tambah plat baru</button>
+            <div class="header-actions">
+                <button class="btn-secondary" id="btnKelola" type="button">Kelola plat</button>
+                <button class="btn-secondary" id="btnLaporan" type="button">Laporan grup</button>
+            </div>
         </div>
     </header>
 
@@ -566,164 +376,796 @@
         <section class="shell checker" aria-labelledby="judul-utama">
             <p class="eyebrow">Pemeriksaan kendaraan</p>
             <h2 id="judul-utama">Cek nomor plat</h2>
-            <p class="subtitle">Masukkan nomor kendaraan untuk memastikan apakah plat terdaftar sebagai kendaraan prioritas.</p>
-
+            <p class="subtitle">Periksa izin, catat masuk atau keluar, dan lihat status mobil berdasarkan jenis izin.</p>
             <div class="search-card">
                 <label for="plat" hidden>Nomor plat kendaraan</label>
-                <input id="plat" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 1234" aria-describedby="hasil">
+                <input id="plat" type="text" autocomplete="off" placeholder="Contoh: B 1234 XYZ" aria-describedby="hasil">
                 <button class="btn-primary" id="btnCek" type="button">Periksa</button>
             </div>
-
-            <div id="hasil" role="status" aria-live="polite"></div>
+            <div id="hasil" role="status" aria-live="polite">
+                <div class="hasil-utama">
+                    <div class="tanda" id="tanda" aria-hidden="true"></div>
+                    <div><p class="judul-hasil" id="judul-hasil"></p><p class="rincian" id="rincian"></p></div>
+                </div>
+                <button class="btn-primary" id="aksi" type="button" hidden></button>
+            </div>
         </section>
     </main>
 
-    <dialog id="modal" aria-labelledby="judul-modal">
+    <dialog id="modalKelola" aria-labelledby="judul-kelola">
         <div class="modal-head">
-            <h3 id="judul-modal">Kelola plat terdaftar</h3>
-            <button class="close-icon" id="btnTutup" type="button" aria-label="Tutup">&times;</button>
+            <h3 id="judul-kelola">Kelola plat</h3>
+            <button class="close-icon" id="tutupKelola" type="button" aria-label="Tutup">&times;</button>
         </div>
         <div class="modal-body">
-            <div class="add-row">
-                <label for="platBaru" hidden>Nomor plat baru</label>
-                <input id="platBaru" type="text" inputmode="numeric" autocomplete="off" placeholder="Masukkan nomor plat">
-                <button class="btn-primary" id="btnSimpan" type="button">Simpan</button>
+            <form id="formVehicle">
+                <div class="form-grid">
+                    <label>Nomor plat<input id="platBaru" type="text" autocomplete="off" required placeholder="B 1234 XYZ"></label>
+                    <label>Nama pengguna<input id="pemilik" type="text" autocomplete="off" placeholder="Nama orang atau perusahaan"></label>
+                    <label class="full">Grup / proyek
+                        <div class="group-combo">
+                            <input id="grup" type="text" autocomplete="off" required placeholder="Contoh: Proyek Gedung A" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="groupSuggestions">
+                            <ul id="groupSuggestions" class="group-suggestions" role="listbox"></ul>
+                        </div>
+                    </label>
+                    <label class="full">Jenis izin
+                        <select id="jenis">
+                            <option value="BATAS_TANGGAL">Batas tanggal</option>
+                            <option value="SEKALI_JALAN">Sekali jalan</option>
+                            <option value="ATASAN">Plat atasan</option>
+                            <option value="ANTAR_KARYAWAN">Antar pekerja/karyawan</option>
+                            <option value="BUS_PERUSAHAAN">Bus perusahaan</option>
+                            <option value="BUS_LUAR">Bus luar</option>
+                        </select>
+                    </label>
+                    <label id="labelMulai">Tanggal mulai<input id="tanggalMulai" type="date"></label>
+                    <label id="labelSelesai">Tanggal selesai<input id="tanggalSelesai" type="date"></label>
+                    <label id="labelSuratJalan" class="full">Nomor surat jalan<input id="suratJalan" type="text" autocomplete="off" placeholder="Contoh: SJ-2026-001"></label>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-primary" id="btnSimpan" type="submit">Simpan plat</button>
+                    <button class="btn-secondary" id="btnBatalEdit" type="button" hidden>Batal edit</button>
+                </div>
+            </form>
+            <p class="section-title">Tambah banyak plat sekaligus</p>
+            <label>Tempel daftar plat
+                <textarea id="bulkPlates" placeholder="1111&#10;2222&#10;B 1234 XYZ"></textarea>
+            </label>
+            <p class="bulk-hint">Pisahkan dengan baris baru, koma, atau titik koma. Semua plat tempel disimpan sebagai Plat atasan.</p>
+            <div class="form-actions">
+                <button class="btn-primary" id="btnBulkImport" type="button">Tambah semua</button>
+            </div>
+            <p id="bulkPesan" aria-live="polite"></p>
+            <div class="form-actions">
+                <button class="btn-secondary" id="btnBackup" type="button">Backup data</button>
+                <button class="btn-secondary" id="btnRestore" type="button">Restore data</button>
             </div>
             <p id="pesan" aria-live="polite"></p>
-            <p class="daftar-judul" id="jumlah"></p>
+            <p class="section-title" id="jumlah"></p>
             <ul id="daftar"></ul>
         </div>
     </dialog>
 
+    <dialog id="modalLaporan" aria-labelledby="judul-laporan">
+        <div class="modal-head">
+            <h3 id="judul-laporan">Laporan grup</h3>
+            <button class="close-icon" id="tutupLaporan" type="button" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="report-controls">
+                <label>Grup<select id="reportGrup"></select></label>
+                <label>Tanggal mulai<input id="reportMulai" type="date"></label>
+                <label>Tanggal selesai<input id="reportSelesai" type="date"></label>
+                <label>Status<select id="reportStatus">
+                    <option value="SEMUA">Semua status</option>
+                    <option value="BELUM_DATANG">Belum datang</option>
+                    <option value="SUDAH_MASUK">Sudah masuk</option>
+                    <option value="SUDAH_KELUAR">Sudah keluar</option>
+                    <option value="ATASAN">Plat atasan</option>
+                    <option value="ANTAR_KARYAWAN">Antar pekerja/karyawan</option>
+                    <option value="BUS_PERUSAHAAN">Bus perusahaan</option>
+                    <option value="TANPA_SURAT_JALAN">Tanpa surat jalan</option>
+                    <option value="KADALUARSA">Kadaluarsa</option>
+                </select></label>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Plat</th><th>Grup</th><th>Jenis</th><th>Berlaku</th><th>Surat jalan</th><th>Masuk</th><th>Keluar</th><th>Status</th></tr></thead>
+                    <tbody id="reportBody"></tbody>
+                </table>
+            </div>
+            <div class="report-actions"><button class="btn-primary" id="btnCetak" type="button">Cetak laporan</button></div>
+        </div>
+    </dialog>
+
+    <input id="fileRestore" type="file" accept="application/json,.json" hidden>
+    <div id="toast" role="status" aria-live="polite"></div>
+
     <script>
-        const DEFAULT = ["1111", "2222"];
-        const KEY = "platAtasan";
+        const DATA_KEY = "cekPlatDataV2";
+        const OLD_KEY = "platAtasan";
+        const TYPES = {
+            BATAS_TANGGAL: "Batas tanggal",
+            SEKALI_JALAN: "Sekali jalan",
+            ATASAN: "Plat atasan",
+            ANTAR_KARYAWAN: "Antar pekerja/karyawan",
+            BUS_PERUSAHAAN: "Bus perusahaan",
+            BUS_LUAR: "Bus luar"
+        };
+        const DEFAULT_PLATES = ["1111", "2222"];
+        let editingId = null;
+        let activePlate = "";
+        let toastTimer = null;
 
-        const norm = s => (String(s).match(/\d+/) || [""])[0];
+        const byId = id => document.getElementById(id);
+        const platInput = byId("plat");
+        const hasil = byId("hasil");
+        const aksi = byId("aksi");
 
-        function muat() {
-            try {
-                const d = JSON.parse(localStorage.getItem(KEY));
-                if (Array.isArray(d)) return d.map(norm).filter(Boolean);
-            } catch (e) {}
-            return DEFAULT.slice();
+        function uid() {
+            return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
         }
 
-        function simpan(arr) {
-            try {
-                localStorage.setItem(KEY, JSON.stringify(arr));
-            } catch (e) {}
+        function compactPlate(value) {
+            return String(value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
         }
 
-        let daftarPlat = muat();
+        function formatPlate(value) {
+            const p = compactPlate(value);
+            const match = p.match(/^([A-Z]{1,2})(\d{1,4})([A-Z]{0,3})$/);
+            return match ? [match[1], match[2], match[3]].filter(Boolean).join(" ") : p;
+        }
 
-        const plat = document.getElementById("plat");
-        const hasil = document.getElementById("hasil");
+        function isValidPlate(value) {
+            return /^\d+$/.test(value) || /^[A-Z]{1,2}\d{1,4}[A-Z]{0,3}$/.test(value);
+        }
+
+        function dateKey(date = new Date()) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, "0");
+            const d = String(date.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function addDays(days) {
+            const d = new Date();
+            d.setDate(d.getDate() + days);
+            return dateKey(d);
+        }
+
+        function formatDate(value) {
+            if (!value) return "-";
+            const d = new Date(value + "T00:00:00");
+            return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+        }
+
+        function formatTime(value) {
+            if (!value) return "-";
+            return new Date(value).toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+        }
+
+        function showToast(message) {
+            const toast = byId("toast");
+            toast.textContent = message;
+            toast.className = "tampil";
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.className = "", 3500);
+        }
+
+        function defaultState() {
+            return {
+                version: 2,
+                groups: ["Plat atasan"],
+                vehicles: DEFAULT_PLATES.map(p => ({
+                    id: uid(),
+                    plate: compactPlate(p),
+                    owner: "",
+                    group: "Plat atasan",
+                    type: "ATASAN",
+                    startDate: "",
+                    endDate: "",
+                    suratJalan: ""
+                })),
+                entries: []
+            };
+        }
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(DATA_KEY);
+                if (saved) return normalizeState(JSON.parse(saved));
+                const old = JSON.parse(localStorage.getItem(OLD_KEY) || "null");
+                if (Array.isArray(old)) {
+                    const migrated = defaultState();
+                    migrated.vehicles = old.map(p => ({
+                        id: uid(), plate: compactPlate(p), owner: "", group: "Plat atasan",
+                        type: "ATASAN", startDate: "", endDate: "", suratJalan: ""
+                    })).filter(v => v.plate);
+                    saveState(migrated);
+                    return migrated;
+                }
+                const initial = defaultState();
+                saveState(initial);
+                return initial;
+            } catch (error) {
+                showToast("Data lokal tidak dapat dibaca. Periksa backup atau restore.");
+                return defaultState();
+            }
+        }
+
+        function normalizeState(data) {
+            if (!data || !Array.isArray(data.vehicles) || !Array.isArray(data.entries)) {
+                throw new Error("Format data tidak valid");
+            }
+            const vehicles = data.vehicles.map(v => ({
+                id: String(v.id || uid()),
+                plate: compactPlate(v.plate),
+                owner: String(v.owner || ""),
+                group: String(v.group || "Tanpa grup"),
+                type: TYPES[v.type] ? v.type : "BATAS_TANGGAL",
+                startDate: String(v.startDate || ""),
+                endDate: String(v.endDate || ""),
+                suratJalan: String(v.suratJalan || "")
+            })).filter(v => v.plate);
+            const entries = data.entries.map(e => ({
+                id: String(e.id || uid()),
+                vehicleId: String(e.vehicleId || ""),
+                entryAt: String(e.entryAt || ""),
+                exitAt: e.exitAt ? String(e.exitAt) : null
+            })).filter(e => e.vehicleId && e.entryAt);
+            const groups = Array.isArray(data.groups)
+                ? data.groups.map(String).filter(Boolean)
+                : [];
+            vehicles.forEach(v => {
+                if (!groups.includes(v.group)) groups.push(v.group);
+            });
+            return { version: 2, groups, vehicles, entries };
+        }
+
+        let state = loadState();
+
+        function saveState(nextState = state) {
+            try {
+                localStorage.setItem(DATA_KEY, JSON.stringify(nextState));
+                return true;
+            } catch (error) {
+                showToast("Data tidak dapat disimpan. Periksa ruang browser.");
+                return false;
+            }
+        }
+
+        function findVehicle(plate) {
+            return state.vehicles.find(v => v.plate === compactPlate(plate));
+        }
+
+        function entriesFor(vehicleId) {
+            return state.entries
+                .filter(e => e.vehicleId === vehicleId)
+                .sort((a, b) => new Date(b.entryAt) - new Date(a.entryAt));
+        }
+
+        function latestEntry(vehicleId) {
+            return entriesFor(vehicleId)[0] || null;
+        }
+
+        function setResult(kind, symbol, title, detail, actionLabel, action) {
+            hasil.className = "tampil " + kind;
+            byId("tanda").textContent = symbol;
+            byId("judul-hasil").textContent = title;
+            byId("rincian").textContent = detail;
+            aksi.hidden = !action;
+            aksi.textContent = actionLabel || "";
+            aksi.onclick = action || null;
+        }
+
+        function vehicleDetail(vehicle) {
+            if (vehicle.type === "ATASAN") return "Plat atasan - boleh masuk setiap hari";
+            if (vehicle.type === "ANTAR_KARYAWAN") return "Antar pekerja/karyawan - boleh masuk setiap hari";
+            if (vehicle.type === "BUS_PERUSAHAAN") return "Bus perusahaan - boleh masuk setiap hari";
+            if (vehicle.type === "BUS_LUAR") return `Bus luar - surat jalan ${vehicle.suratJalan} - ${formatDate(vehicle.startDate)} sampai ${formatDate(vehicle.endDate)}`;
+            if (vehicle.type === "SEKALI_JALAN") return `Sekali jalan - tanggal kerja ${formatDate(vehicle.startDate)}`;
+            return `Batas tanggal - ${formatDate(vehicle.startDate)} sampai ${formatDate(vehicle.endDate)}`;
+        }
 
         function cek() {
-            const v = norm(plat.value);
-            if (!v) {
-                plat.focus();
+            const plate = compactPlate(platInput.value);
+            activePlate = plate;
+            if (!plate) {
+                setResult("tidak", "!", "Nomor plat belum diisi", "Masukkan nomor plat kendaraan.");
+                platInput.focus();
                 return;
             }
 
-            const ada = daftarPlat.some(p => norm(p) === v);
-            hasil.className = "tampil " + (ada ? "ya" : "tidak");
-            hasil.innerHTML = ada
-                ? '<div class="tanda" aria-hidden="true">&#10003;</div><div><p class="judul-hasil">Mobil prioritas</p><p class="rincian">Nomor ' + v + ' terdaftar. Kendaraan dapat langsung masuk.</p></div>'
-                : '<div class="tanda" aria-hidden="true">!</div><div><p class="judul-hasil">Belum terdaftar</p><p class="rincian">Nomor ' + v + ' tidak ada dalam daftar. Periksa kendaraan seperti biasa.</p></div>';
+            const vehicle = findVehicle(plate);
+            if (!vehicle) {
+                setResult("tidak", "!", "Belum terdaftar", `Nomor ${formatPlate(plate)} tidak ada dalam daftar.`);
+                return;
+            }
+
+            const latest = latestEntry(vehicle.id);
+            if (latest && !latest.exitAt) {
+                setResult("peringatan", "↳", "Sudah masuk kawasan", `${formatPlate(plate)} masuk pada ${formatTime(latest.entryAt)}. Catat keluar jika mobil sudah meninggalkan area.`, "Catat Keluar", catatKeluar);
+                return;
+            }
+
+            if (vehicle.type === "SEKALI_JALAN" && latest && latest.exitAt) {
+                setResult("tidak", "!", "Sudah selesai", `${formatPlate(plate)} sudah masuk dan keluar satu kali. Mobil tidak boleh masuk lagi.`);
+                return;
+            }
+
+            if (vehicle.type === "BUS_LUAR" && !vehicle.suratJalan) {
+                setResult("tidak", "!", "Surat jalan wajib", `${formatPlate(plate)} bus luar tidak boleh masuk tanpa surat jalan.`);
+                return;
+            }
+
+            if (vehicle.type === "BATAS_TANGGAL" || vehicle.type === "BUS_LUAR") {
+                const today = dateKey();
+                if (today < vehicle.startDate || today > vehicle.endDate) {
+                    setResult("tidak", "!", "Izin tidak berlaku", `${formatPlate(plate)} berlaku ${formatDate(vehicle.startDate)} sampai ${formatDate(vehicle.endDate)}.`);
+                    return;
+                }
+            }
+
+            setResult("ya", "✓", "Sudah dilaporkan - belum datang", `${formatPlate(plate)} - ${vehicleDetail(vehicle)}. Mobil belum tercatat masuk.`, "Catat Masuk", catatMasuk);
         }
 
-        document.getElementById("btnCek").addEventListener("click", cek);
-        plat.addEventListener("keydown", e => {
-            if (e.key === "Enter") cek();
-        });
-        plat.addEventListener("input", () => {
-            hasil.className = "";
-        });
-
-        const modal = document.getElementById("modal");
-        const platBaru = document.getElementById("platBaru");
-        const daftar = document.getElementById("daftar");
-        const pesan = document.getElementById("pesan");
-
-        function render() {
-            daftar.innerHTML = "";
-            document.getElementById("jumlah").textContent = daftarPlat.length
-                ? "Plat tersimpan (" + daftarPlat.length + ")"
-                : "Plat tersimpan";
-
-            if (!daftarPlat.length) {
-                const k = document.createElement("li");
-                k.className = "kosong";
-                k.textContent = "Belum ada plat. Tambahkan nomor pertama.";
-                daftar.appendChild(k);
+        function catatMasuk() {
+            const vehicle = findVehicle(activePlate);
+            if (!vehicle) return;
+            const latest = latestEntry(vehicle.id);
+            if (latest && !latest.exitAt) {
+                showToast("Mobil masih masuk. Catat keluar terlebih dahulu.");
+                cek();
                 return;
             }
+            state.entries.push({ id: uid(), vehicleId: vehicle.id, entryAt: new Date().toISOString(), exitAt: null });
+            if (saveState()) showToast(`Masuk dicatat untuk ${formatPlate(vehicle.plate)}.`);
+            cek();
+        }
 
-            daftarPlat.forEach((p, i) => {
-                const li = document.createElement("li");
-                const t = document.createElement("span");
-                t.textContent = p;
+        function catatKeluar() {
+            const vehicle = findVehicle(activePlate);
+            if (!vehicle) return;
+            const latest = latestEntry(vehicle.id);
+            if (!latest || latest.exitAt) {
+                showToast("Tidak ada kunjungan yang perlu dikunci.");
+                cek();
+                return;
+            }
+            latest.exitAt = new Date().toISOString();
+            if (saveState()) showToast(`Keluar dicatat untuk ${formatPlate(vehicle.plate)}.`);
+            cek();
+        }
 
-                const x = document.createElement("button");
-                x.className = "hapus";
-                x.type = "button";
-                x.textContent = "Hapus";
-                x.addEventListener("click", () => {
-                    if (!confirm("Hapus nomor " + p + " dari daftar?")) return;
-                    daftarPlat.splice(i, 1);
-                    simpan(daftarPlat);
-                    pesan.textContent = "";
-                    render();
+        function toggleDateFields() {
+            const type = byId("jenis").value;
+            const start = byId("tanggalMulai");
+            const end = byId("tanggalSelesai");
+            const recurring = ["ATASAN", "ANTAR_KARYAWAN", "BUS_PERUSAHAAN"].includes(type);
+            const hasRange = ["BATAS_TANGGAL", "BUS_LUAR"].includes(type);
+            byId("labelMulai").hidden = recurring;
+            byId("labelSelesai").hidden = !hasRange;
+            byId("labelSuratJalan").hidden = type !== "BUS_LUAR";
+            start.required = !recurring;
+            end.required = hasRange;
+            byId("suratJalan").required = type === "BUS_LUAR";
+            if (type === "SEKALI_JALAN") {
+                start.setAttribute("aria-label", "Tanggal kerja");
+            } else {
+                start.removeAttribute("aria-label");
+            }
+        }
+
+        function resetVehicleForm() {
+            editingId = null;
+            byId("formVehicle").reset();
+            byId("jenis").value = "BATAS_TANGGAL";
+            byId("btnSimpan").textContent = "Simpan plat";
+            byId("btnBatalEdit").hidden = true;
+            byId("pesan").textContent = "";
+            toggleDateFields();
+        }
+
+        function renderGroups() {
+            const groups = [...new Set(state.groups.concat(state.vehicles.map(v => v.group)))].filter(Boolean).sort();
+            renderGroupSuggestions(groups);
+
+            const reportSelect = byId("reportGrup");
+            const previous = reportSelect.value;
+            reportSelect.innerHTML = "";
+            const all = document.createElement("option");
+            all.value = "";
+            all.textContent = "Semua grup";
+            reportSelect.appendChild(all);
+            groups.forEach(group => {
+                const option = document.createElement("option");
+                option.value = group;
+                option.textContent = group;
+                reportSelect.appendChild(option);
+            });
+            if (groups.includes(previous)) reportSelect.value = previous;
+        }
+
+        function renderGroupSuggestions(groups = []) {
+            const list = byId("groupSuggestions");
+            list.innerHTML = "";
+            groups.forEach(group => {
+                const item = document.createElement("li");
+                const button = document.createElement("button");
+                button.type = "button";
+                button.role = "option";
+                button.textContent = group;
+                button.addEventListener("mousedown", event => event.preventDefault());
+                button.addEventListener("click", () => {
+                    byId("grup").value = group;
+                    hideGroupSuggestions();
+                    byId("grup").focus();
                 });
-
-                li.append(t, x);
-                daftar.appendChild(li);
+                item.appendChild(button);
+                list.appendChild(item);
             });
         }
 
-        function tambah() {
-            const v = norm(platBaru.value);
-            if (!v) {
-                pesan.textContent = "Isi dengan angka nomor plat.";
-                platBaru.focus();
+        function showGroupSuggestions() {
+            const input = byId("grup");
+            const query = input.value.trim().toLowerCase();
+            const groups = [...new Set(state.groups.concat(state.vehicles.map(v => v.group)))]
+                .filter(Boolean)
+                .filter(group => group.toLowerCase().includes(query))
+                .sort();
+            renderGroupSuggestions(groups);
+            const list = byId("groupSuggestions");
+            list.classList.toggle("tampil", groups.length > 0);
+            input.setAttribute("aria-expanded", groups.length > 0 ? "true" : "false");
+        }
+
+        function hideGroupSuggestions() {
+            byId("groupSuggestions").classList.remove("tampil");
+            byId("grup").setAttribute("aria-expanded", "false");
+        }
+
+        function renderVehicleList() {
+            const list = byId("daftar");
+            list.innerHTML = "";
+            byId("jumlah").textContent = `Plat tersimpan (${state.vehicles.length})`;
+            if (!state.vehicles.length) {
+                const li = document.createElement("li");
+                li.className = "kosong";
+                li.textContent = "Belum ada plat.";
+                list.appendChild(li);
                 return;
             }
 
-            if (daftarPlat.some(p => norm(p) === v)) {
-                pesan.textContent = "Nomor " + v + " sudah ada di daftar.";
-            } else {
-                daftarPlat.push(v);
-                simpan(daftarPlat);
-                pesan.textContent = "Nomor " + v + " ditambahkan.";
-            }
+            state.vehicles.forEach(vehicle => {
+                const li = document.createElement("li");
+                const info = document.createElement("div");
+                info.className = "vehicle-info";
+                const strong = document.createElement("strong");
+                strong.textContent = formatPlate(vehicle.plate);
+                const span = document.createElement("span");
+                span.textContent = `${TYPES[vehicle.type]} | ${vehicle.group}${vehicle.owner ? " | " + vehicle.owner : ""}`;
+                info.append(strong, span);
 
-            platBaru.value = "";
-            platBaru.focus();
-            render();
+                const actions = document.createElement("div");
+                actions.className = "vehicle-actions";
+                const edit = document.createElement("button");
+                edit.type = "button";
+                edit.className = "btn-secondary btn-small";
+                edit.textContent = "Edit";
+                edit.addEventListener("click", () => editVehicle(vehicle.id));
+                const del = document.createElement("button");
+                del.type = "button";
+                del.className = "btn-danger btn-small";
+                del.textContent = "Hapus";
+                del.addEventListener("click", () => deleteVehicle(vehicle.id));
+                actions.append(edit, del);
+                li.append(info, actions);
+                list.appendChild(li);
+            });
         }
 
-        document.getElementById("btnTambah").addEventListener("click", () => {
-            pesan.textContent = "";
-            render();
-            modal.showModal();
-            platBaru.focus();
+        function editVehicle(id) {
+            const v = state.vehicles.find(item => item.id === id);
+            if (!v) return;
+            editingId = id;
+            byId("platBaru").value = formatPlate(v.plate);
+            byId("pemilik").value = v.owner;
+            byId("grup").value = v.group;
+            byId("jenis").value = v.type;
+            byId("tanggalMulai").value = v.startDate;
+            byId("tanggalSelesai").value = v.endDate;
+            byId("suratJalan").value = v.suratJalan;
+            byId("btnSimpan").textContent = "Perbarui plat";
+            byId("btnBatalEdit").hidden = false;
+            byId("pesan").textContent = "";
+            toggleDateFields();
+            byId("platBaru").focus();
+        }
+
+        function deleteVehicle(id) {
+            const v = state.vehicles.find(item => item.id === id);
+            if (!v || !confirm(`Hapus ${formatPlate(v.plate)} beserta riwayatnya?`)) return;
+            state.vehicles = state.vehicles.filter(item => item.id !== id);
+            state.entries = state.entries.filter(e => e.vehicleId !== id);
+            saveState();
+            renderGroups();
+            renderVehicleList();
+            showToast("Plat dan riwayat dihapus.");
+        }
+
+        function saveVehicle(event) {
+            event.preventDefault();
+            const plate = compactPlate(byId("platBaru").value);
+            const owner = byId("pemilik").value.trim();
+            const group = byId("grup").value.trim();
+            const type = byId("jenis").value;
+            const startDate = byId("tanggalMulai").value;
+            const endDate = type === "SEKALI_JALAN" ? startDate : byId("tanggalSelesai").value;
+            const suratJalan = byId("suratJalan").value.trim();
+
+            if (!plate || !group) {
+                byId("pesan").textContent = "Nomor plat dan grup wajib diisi.";
+                return;
+            }
+            if (!["ATASAN", "ANTAR_KARYAWAN", "BUS_PERUSAHAAN"].includes(type) && !startDate) {
+                byId("pesan").textContent = "Tanggal mulai wajib diisi.";
+                return;
+            }
+            if (["BATAS_TANGGAL", "BUS_LUAR"].includes(type) && (!endDate || endDate < startDate)) {
+                byId("pesan").textContent = "Tanggal selesai harus sama atau sesudah tanggal mulai.";
+                return;
+            }
+            if (type === "BUS_LUAR" && !suratJalan) {
+                byId("pesan").textContent = "Nomor surat jalan wajib diisi untuk bus luar.";
+                return;
+            }
+            if (state.vehicles.some(v => v.plate === plate && v.id !== editingId)) {
+                byId("pesan").textContent = `Nomor ${formatPlate(plate)} sudah terdaftar.`;
+                return;
+            }
+
+            const vehicle = {
+                id: editingId || uid(),
+                plate, owner, group, type,
+                startDate: ["ATASAN", "ANTAR_KARYAWAN", "BUS_PERUSAHAAN"].includes(type) ? "" : startDate,
+                endDate: ["ATASAN", "ANTAR_KARYAWAN", "BUS_PERUSAHAAN"].includes(type) ? "" : endDate,
+                suratJalan: type === "BUS_LUAR" ? suratJalan : ""
+            };
+            if (editingId) {
+                const index = state.vehicles.findIndex(v => v.id === editingId);
+                state.vehicles[index] = vehicle;
+            } else {
+                state.vehicles.push(vehicle);
+            }
+            if (!state.groups.includes(group)) state.groups.push(group);
+            saveState();
+            resetVehicleForm();
+            renderGroups();
+            renderVehicleList();
+            byId("pesan").textContent = `Nomor ${formatPlate(plate)} disimpan.`;
+        }
+
+        function importBulkPlates() {
+            const raw = byId("bulkPlates").value.trim();
+            const output = byId("bulkPesan");
+            if (!raw) {
+                output.textContent = "Tempel daftar plat terlebih dahulu.";
+                return;
+            }
+
+            const candidates = raw
+                .split(/[\n,;]+/)
+                .flatMap(line => {
+                    const value = line.trim();
+                    if (!value) return [];
+                    if (/[A-Z]/i.test(value)) return [value];
+                    return value.split(/\s+/);
+                })
+                .map(compactPlate)
+                .filter(isValidPlate);
+
+            const existing = new Set(state.vehicles.map(v => v.plate));
+            const unique = [];
+            candidates.forEach(plate => {
+                if (!existing.has(plate) && !unique.includes(plate)) unique.push(plate);
+            });
+
+            unique.forEach(plate => {
+                state.vehicles.push({
+                    id: uid(),
+                    plate,
+                    owner: "",
+                    group: "Plat atasan",
+                    type: "ATASAN",
+                    startDate: "",
+                    endDate: "",
+                    suratJalan: ""
+                });
+            });
+
+            state.vehicles.sort((a, b) => a.plate.localeCompare(b.plate, "id"));
+            saveState();
+            renderGroups();
+            renderVehicleList();
+            byId("bulkPlates").value = "";
+            const skipped = candidates.length - unique.length;
+            output.textContent = `${unique.length} plat ditambahkan${skipped ? `, ${skipped} plat dilewati karena sudah ada atau duplikat` : ""}.`;
+        }
+
+        function reportStatus(vehicle, rangeStart, rangeEnd) {
+            const latest = latestEntry(vehicle.id);
+            if (latest && !latest.exitAt) return { label: "Sudah masuk", category: "SUDAH_MASUK" };
+            if (latest && latest.exitAt) return { label: "Sudah keluar", category: "SUDAH_KELUAR" };
+            if (vehicle.type === "BUS_LUAR" && !vehicle.suratJalan) {
+                return { label: "Tanpa surat jalan", category: "TANPA_SURAT_JALAN" };
+            }
+            if (vehicle.type === "ATASAN") return { label: "Plat atasan", category: "ATASAN" };
+            if (vehicle.type === "ANTAR_KARYAWAN") {
+                return { label: "Antar pekerja/karyawan", category: "ANTAR_KARYAWAN" };
+            }
+            if (vehicle.type === "BUS_PERUSAHAAN") {
+                return { label: "Bus perusahaan", category: "BUS_PERUSAHAAN" };
+            }
+            if (vehicle.type === "SEKALI_JALAN") {
+                return { label: "Belum datang", category: "BELUM_DATANG" };
+            }
+            if (vehicle.type === "BUS_LUAR" && vehicle.endDate < rangeStart) {
+                return { label: "Kadaluarsa", category: "KADALUARSA" };
+            }
+            if (vehicle.type === "BATAS_TANGGAL" && vehicle.endDate < rangeStart) {
+                return { label: "Kadaluarsa", category: "KADALUARSA" };
+            }
+            if (vehicle.startDate > rangeEnd) return { label: "Belum berlaku", category: "BELUM_DATANG" };
+            return { label: "Belum datang", category: "BELUM_DATANG" };
+        }
+
+        function overlaps(vehicle, rangeStart, rangeEnd) {
+            if (["ATASAN", "ANTAR_KARYAWAN", "BUS_PERUSAHAAN"].includes(vehicle.type)) return true;
+            return vehicle.startDate <= rangeEnd && vehicle.endDate >= rangeStart;
+        }
+
+        function renderReport() {
+            const rangeStart = byId("reportMulai").value;
+            const rangeEnd = byId("reportSelesai").value;
+            const group = byId("reportGrup").value;
+            const filter = byId("reportStatus").value;
+            const body = byId("reportBody");
+            body.innerHTML = "";
+            if (!rangeStart || !rangeEnd || rangeEnd < rangeStart) {
+                showToast("Tanggal laporan tidak valid.");
+                return;
+            }
+
+            const rows = state.vehicles
+                .filter(v => !group || v.group === group)
+                .filter(v => filter === "KADALUARSA"
+                    ? ["BATAS_TANGGAL", "BUS_LUAR"].includes(v.type) && v.endDate < rangeStart
+                    : filter === "TANPA_SURAT_JALAN"
+                    ? v.type === "BUS_LUAR" && !v.suratJalan
+                    : overlaps(v, rangeStart, rangeEnd))
+                .map(v => ({ vehicle: v, status: reportStatus(v, rangeStart, rangeEnd), latest: latestEntry(v.id) }))
+                .filter(row => filter === "SEMUA" || row.status.category === filter);
+
+            if (!rows.length) {
+                const tr = document.createElement("tr");
+                const td = document.createElement("td");
+                td.colSpan = 8;
+                td.textContent = "Tidak ada data untuk filter ini.";
+                tr.appendChild(td);
+                body.appendChild(tr);
+                return;
+            }
+
+            rows.forEach(row => {
+                const v = row.vehicle;
+                const tr = document.createElement("tr");
+                const values = [
+                    formatPlate(v.plate),
+                    v.group,
+                    TYPES[v.type],
+                    v.type === "ATASAN" ? "Tanpa batas" : `${formatDate(v.startDate)} - ${formatDate(v.endDate)}`,
+                    v.suratJalan || "-",
+                    row.latest ? formatTime(row.latest.entryAt) : "-",
+                    row.latest && row.latest.exitAt ? formatTime(row.latest.exitAt) : "-",
+                    row.status.label
+                ];
+                values.forEach((value, index) => {
+                    const td = document.createElement("td");
+                    if (index === 7) {
+                        const pill = document.createElement("span");
+                        pill.className = "status-pill";
+                        pill.textContent = value;
+                        td.appendChild(pill);
+                    } else {
+                        td.textContent = value;
+                    }
+                    tr.appendChild(td);
+                });
+                body.appendChild(tr);
+            });
+        }
+
+        function backup() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `backup-cek-plat-${dateKey()}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+            showToast("Backup berhasil dibuat.");
+        }
+
+        function restore(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const restored = normalizeState(JSON.parse(reader.result));
+                    if (!confirm("Restore backup akan mengganti semua data saat ini. Lanjutkan?")) return;
+                    state = restored;
+                    saveState();
+                    renderGroups();
+                    renderVehicleList();
+                    renderReport();
+                    showToast("Backup berhasil dipulihkan.");
+                } catch (error) {
+                    showToast("File backup tidak valid.");
+                }
+            };
+            reader.onerror = () => showToast("File backup tidak dapat dibaca.");
+            reader.readAsText(file);
+        }
+
+        function openManage() {
+            resetVehicleForm();
+            renderVehicleList();
+            byId("modalKelola").showModal();
+            byId("platBaru").focus();
+        }
+
+        function openReport() {
+            byId("reportMulai").value = dateKey();
+            byId("reportSelesai").value = addDays(1);
+            renderGroups();
+            renderReport();
+            byId("modalLaporan").showModal();
+        }
+
+        byId("btnCek").addEventListener("click", cek);
+        platInput.addEventListener("keydown", e => { if (e.key === "Enter") cek(); });
+        platInput.addEventListener("input", () => hasil.className = "");
+        byId("btnKelola").addEventListener("click", openManage);
+        byId("btnLaporan").addEventListener("click", openReport);
+        byId("btnBackup").addEventListener("click", backup);
+        byId("btnRestore").addEventListener("click", () => byId("fileRestore").click());
+        byId("fileRestore").addEventListener("change", e => restore(e.target.files[0]));
+        byId("tutupKelola").addEventListener("click", () => byId("modalKelola").close());
+        byId("tutupLaporan").addEventListener("click", () => byId("modalLaporan").close());
+        byId("formVehicle").addEventListener("submit", saveVehicle);
+        byId("btnBulkImport").addEventListener("click", importBulkPlates);
+        byId("jenis").addEventListener("change", toggleDateFields);
+        byId("grup").addEventListener("focus", showGroupSuggestions);
+        byId("grup").addEventListener("input", showGroupSuggestions);
+        byId("grup").addEventListener("keydown", event => {
+            if (event.key === "Escape") hideGroupSuggestions();
+        });
+        document.addEventListener("mousedown", event => {
+            if (!event.target.closest(".group-combo")) hideGroupSuggestions();
+        });
+        byId("btnBatalEdit").addEventListener("click", resetVehicleForm);
+        byId("reportMulai").addEventListener("change", renderReport);
+        byId("reportSelesai").addEventListener("change", renderReport);
+        byId("reportGrup").addEventListener("change", renderReport);
+        byId("reportStatus").addEventListener("change", renderReport);
+        byId("btnCetak").addEventListener("click", () => window.print());
+
+        [byId("modalKelola"), byId("modalLaporan")].forEach(dialog => {
+            dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
         });
 
-        document.getElementById("btnTutup").addEventListener("click", () => {
-            modal.close();
-            plat.focus();
-        });
-
-        document.getElementById("btnSimpan").addEventListener("click", tambah);
-        platBaru.addEventListener("keydown", e => {
-            if (e.key === "Enter") tambah();
-        });
-
-        modal.addEventListener("click", e => {
-            if (e.target === modal) modal.close();
-        });
+        renderGroups();
+        toggleDateFields();
     </script>
 </body>
 </html>
